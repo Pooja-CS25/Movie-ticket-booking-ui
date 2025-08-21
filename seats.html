@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seat Selection</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #fff;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    .screen {
+      background: #ccc;
+      height: 30px;
+      width: 60%;
+      margin: 20px auto;
+      border-radius: 6px;
+      text-align: center;
+      line-height: 30px;
+      color: #333;
+      font-weight: bold;
+    }
+
+    .seats {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 8px;
+      justify-content: center;
+      max-width: 500px;
+      margin: auto;
+    }
+
+    .seat {
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      cursor: pointer;
+      background: #eee;
+      transition: 0.3s;
+    }
+
+    .seat.occupied {
+      background: red;  /* already booked */
+      cursor: not-allowed;
+    }
+
+    .seat.selected {
+      background: blue; /* user is booking */
+    }
+
+    .legend {
+      margin: 20px auto;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      font-size: 14px;
+    }
+    .legend div {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend span {
+      width: 20px;
+      height: 20px;
+      display: inline-block;
+      border-radius: 4px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 20px;
+      background: linear-gradient(135deg, #43e97b, #38f9d7);
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+    }
+  </style>
+</head>
+<body>
+  <h2>🎟️ Select Your Seats</h2>
+
+  <div class="screen">SCREEN</div>
+
+  <div class="seats" id="seats"></div>
+
+  <div class="legend">
+    <div><span style="background:#eee;"></span> Available</div>
+    <div><span style="background:red;"></span> Occupied</div>
+    <div><span style="background:blue;"></span> Selected</div>
+  </div>
+
+  <button onclick="confirmSeats()">Confirm Booking</button>
+
+  <script>
+    const seatContainer = document.getElementById("seats");
+    const totalSeats = 50; // total seats (5 rows * 10 seats for example)
+    const occupiedSeats = [3, 7, 15, 22, 28, 35]; // example occupied seats
+
+    // Generate seats
+    for (let i = 1; i <= totalSeats; i++) {
+      const seat = document.createElement("div");
+      seat.classList.add("seat");
+      if (occupiedSeats.includes(i)) {
+        seat.classList.add("occupied");
+      }
+      seat.dataset.seatNo = i;
+      seat.addEventListener("click", () => toggleSeat(seat));
+      seatContainer.appendChild(seat);
+    }
+
+    function toggleSeat(seat) {
+      if (seat.classList.contains("occupied")) return;
+      seat.classList.toggle("selected");
+    }
+
+    function confirmSeats() {
+      const selected = document.querySelectorAll(".seat.selected");
+      if (selected.length === 0) {
+        alert("⚠️ Please select at least one seat!");
+        return;
+      }
+      const seatNumbers = [...selected].map(seat => seat.dataset.seatNo);
+      localStorage.setItem("bookedSeats", JSON.stringify(seatNumbers));
+      alert("✅ Seats booked: " + seatNumbers.join(", "));
+      window.location.href = "payment.html";
+    }
+  </script>
+</body>
+</html>

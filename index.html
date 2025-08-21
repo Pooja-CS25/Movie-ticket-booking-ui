@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Ticket Booking - Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ece9e6, #ffffff);
+      color: #333;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    .box {
+      width: 320px;
+      margin: 100px auto;
+      padding: 25px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #444;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px 15px;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      border: none;
+      border-radius: 6px;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      width: 100%;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #43e97b, #38f9d7);
+      transform: scale(1.03);
+    }
+
+    .divider {
+      margin: 20px 0;
+      color: #888;
+      font-size: 14px;
+    }
+
+    .google-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 10px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 15px;
+      font-weight: bold;
+      color: #444;
+      transition: 0.3s;
+    }
+
+    .google-btn img {
+      width: 20px;
+      margin-right: 10px;
+    }
+
+    .google-btn:hover {
+      background: #f7f7f7;
+      transform: scale(1.02);
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>🎟️ Login / Sign Up</h2>
+
+    <!-- Normal Login -->
+    <form onsubmit="return login()">
+      <input type="text" id="username" placeholder="Enter username" required>
+      <input type="password" id="password" placeholder="Enter password" required>
+      <button type="submit">Login</button>
+    </form>
+
+    <div class="divider">──────── or ────────</div>
+
+    <!-- Google Sign-In -->
+    <div class="google-btn" onclick="googleLogin()">
+      <img src="google icon.jpg" alt="Google">
+      Continue with Google
+    </div>
+  </div>
+
+  <script>
+    function login() {
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if(username === "" || password === "") {
+        alert("⚠️ Please fill in all fields before logging in.");
+        return false; // Prevent form submission
+      }
+
+      localStorage.setItem("user", username);
+      window.location.href = "movies.html";
+      return false; // Prevent default form submission
+    }
+
+    function googleLogin() {
+      localStorage.setItem("user", "Google User");
+      window.location.href = "movies.html";
+    }
+  </script>
+</body>
+</html>

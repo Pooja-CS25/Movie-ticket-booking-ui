@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ticket Confirmation</title>
+  <style>
+    body { font-family: Arial; background:#1c1c1c; color:#fff; text-align:center; }
+    .ticket { margin:100px auto; padding:20px; width:400px; background:#2c2c2c; border-radius:10px; }
+  </style>
+</head>
+<body>
+  <div class="ticket">
+    <h2>✅ Booking Confirmed</h2>
+    <p>User: <span id="user"></span></p>
+    <p>Movie: <span id="movie"></span></p>
+    <p>Seats: <span id="seats"></span></p>
+    <p>Total Paid: ₹<span id="amount"></span></p>
+  </div>
+
+  <script>
+    const user = localStorage.getItem("user");
+    const booking = JSON.parse(localStorage.getItem("booking"));
+    document.getElementById("user").innerText = user;
+    document.getElementById("movie").innerText = booking.movie;
+    document.getElementById("seats").innerText = booking.seats;
+    document.getElementById("amount").innerText = booking.total;
+  </script>
+</body>
+</html>
